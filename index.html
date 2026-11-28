@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>時間が...溶ける？</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- シームレス初回タイトル（メニューなし・最初の1歩で600ms融解消滅） -->
+      <div id="title-overlay" aria-hidden="true">
+        <h1 class="game-title">時間が...溶ける？</h1>
+        <div class="hint-icon hint-pc" aria-hidden="true">
+          <div class="key-row"><span class="key-cap">W</span></div>
+          <div class="key-row">
+            <span class="key-cap">A</span>
+            <span class="key-cap">S</span>
+            <span class="key-cap">D</span>
+          </div>
+        </div>
+        <div class="hint-icon hint-mobile" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="24" cy="24" r="16" opacity="0.55" />
+            <circle cx="24" cy="24" r="5" />
+            <path d="M24 3 L24 8 M21.5 5.5 L24 3 L26.5 5.5" />
+            <path d="M24 45 L24 40 M21.5 42.5 L24 45 L26.5 42.5" />
+            <path d="M3 24 L8 24 M5.5 21.5 L3 24 L5.5 26.5" />
+            <path d="M45 24 L40 24 M42.5 21.5 L45 24 L42.5 26.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 最終収束エンディング用 純白タイトルオーバーレイ（Zone 4 4.5s..7.5s） -->
+      <div id="ending-title-overlay" aria-hidden="true">
+        <h2 class="ending-title">時間が...溶ける？</h2>
+      </div>
+
+      <!-- 自由鑑賞モード用 極小HUDオフトグル（左上隅・ノッチ回避・エンディング後にのみ出現） -->
+      <button id="hud-toggle-button" type="button" aria-label="Toggle HUD" hidden>
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="7" y="10" width="22" height="16" rx="1.5" opacity="0.85" />
+          <circle cx="18" cy="18" r="4" />
+        </svg>
+      </button>
+
+      <!-- 極小エリア・リセットアイコン（右上隅・ノッチ回避・0.35s長押しリング付き） -->
+      <button id="reset-button" type="button" aria-label="Reset Zone">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+          <circle class="reset-ring-bg" cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1" opacity="0.35" />
+          <circle
+            id="reset-hold-ring"
+            class="reset-ring-progress"
+            cx="20"
+            cy="20"
+            r="17"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-dasharray="106.814"
+            stroke-dashoffset="106.814"
+          />
+          <polygon points="20,10 29,20 20,30 11,20" stroke="currentColor" stroke-width="1.1" fill="none" />
+          <circle cx="20" cy="20" r="1.8" fill="currentColor" />
+        </svg>
+      </button>
+
+      <!-- タッチ仮想ジョイスティック（ドラッグ中のみ出現） -->
+      <div id="virtual-stick" aria-hidden="true">
+        <div id="virtual-stick-knob"></div>
+      </div>
+
+      <!-- 再結晶化・白フラッシュオーバーレイ（450ms） -->
+      <div id="white-flash" aria-hidden="true"></div>
+
+      <!-- WebGL2コンテキストロスト時の静かな案内 -->
+      <div id="context-lost-notice" hidden>
+        <p>描画コンテキストが中断されました。ページを再読み込みしてください。</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
